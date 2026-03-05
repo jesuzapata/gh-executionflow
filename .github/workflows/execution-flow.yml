@@ -39,7 +39,7 @@ jobs:
         id: rum-tests
         run: npm run test
       - name: Upload test report
-        if: steps.rum-tests.outcome == 'failure'
+        if: failure() && steps.rum-tests.outcome == 'failure'
         uses: actions/upload-artifact@v4
         with:
           name: test-report
